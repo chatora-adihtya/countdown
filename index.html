@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minimal Countdown</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: "Arial", sans-serif;
+      background: #ffffff;
+      color: #111;
+    }
+
+    .countdown {
+      text-align: center;
+      font-size: 3rem;
+      font-weight: 300;
+      letter-spacing: 2px;
+    }
+
+    .label {
+      font-size: 1rem;
+      margin-top: 10px;
+      color: #666;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="countdown" id="countdown"></div>
+  <div class="label">until 13 January</div>
+  <a id="finalLink" href="https://your-link.com" style="display:none; font-size:1.2rem; margin-top:20px;">
+  Click here
+</a>
+
+
+<script>
+  function updateCountdown() {
+    const targetDate = new Date("Jan 13, 2026 00:00:00").getTime();
+    const now = new Date().getTime();
+    const distance = targetDate - now;
+
+    if (distance < 0) {
+      document.getElementById("countdown").innerHTML = "00 : 00 : 00 : 00";
+
+      // Show link when timer ends
+      document.getElementById("finalLink").style.display = "block";
+      return;
+    }
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    document.getElementById("countdown").innerHTML =
+      `${days} : ${hours} : ${minutes} : ${seconds}`;
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+</script>
+
+
+</body>
+</html>
